@@ -89,7 +89,7 @@
     <h3 data-reveal>Saving notes and progress</h3>
     <p data-reveal>Notes, saved words, drawings and reading sessions are stored with <code>chrome.storage</code>, so they're still there after you close the browser. Each note keeps the passage you selected, your summary, and the page it came from.</p>
     <h3 data-reveal>Drawing on top of websites</h3>
-    <p data-reveal>The pen and highlighter draw on a canvas laid over the page. At first, drawings stayed still while the page scrolled away. The fix was saving each stroke in page coordinates instead of screen coordinates, so drawings move with the text.</p>
+    <p data-reveal>The pen and highlighter draw on a canvas laid over the page. The key is saving each stroke in page coordinates instead of screen coordinates. Otherwise, drawings would stay frozen on the screen while the text scrolled away underneath them.</p>
     <h3 data-reveal>Working inside other people's websites</h3>
     <p data-reveal>Every website has its own styles that can break an extension's buttons. Putting Pardh's toolbar inside a Shadow DOM keeps it sealed off, so it looks the same everywhere.</p>
     <h3 data-reveal>Publishing</h3>
