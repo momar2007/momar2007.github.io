@@ -82,7 +82,18 @@
     </ul>
 
     <h2 data-reveal>What I learned</h2>
-    <p data-reveal>Publishing taught me as much as building. The Chrome Web Store asked me to justify every permission, describe exactly how data is handled, and write a privacy policy. That pushed me to keep Pardh's permissions as small as possible.</p>
+    <h3 data-reveal>Smooth animations and transitions</h3>
+    <p data-reveal>Panels in Pardh slide and fade instead of popping in. I learned to use easing curves (<code>cubic-bezier</code>) so motion starts fast and settles gently, and to animate only things the browser handles smoothly, like opacity and position. The finger glide uses the Web Animations API, and changing its playback rate lets the reading speed change while it's still moving.</p>
+    <h3 data-reveal>Building the stopwatch</h3>
+    <p data-reveal>The stopwatch updates about 60 times a second using <code>requestAnimationFrame</code> and measures time with <code>performance.now()</code>, which is more precise than a normal clock. The Page Visibility API tells Pardh when you switch tabs, so the stopwatch pauses on its own and counts how often you left.</p>
+    <h3 data-reveal>Saving notes and progress</h3>
+    <p data-reveal>Notes, saved words, drawings and reading sessions are stored with <code>chrome.storage</code>, so they're still there after you close the browser. Each note keeps the passage you selected, your summary, and the page it came from.</p>
+    <h3 data-reveal>Drawing on top of websites</h3>
+    <p data-reveal>The pen and highlighter draw on a canvas laid over the page. At first, drawings stayed still while the page scrolled away. The fix was saving each stroke in page coordinates instead of screen coordinates, so drawings move with the text.</p>
+    <h3 data-reveal>Working inside other people's websites</h3>
+    <p data-reveal>Every website has its own styles that can break an extension's buttons. Putting Pardh's toolbar inside a Shadow DOM keeps it sealed off, so it looks the same everywhere.</p>
+    <h3 data-reveal>Publishing</h3>
+    <p data-reveal>The Chrome Web Store asked me to explain every permission and write a privacy policy, which pushed me to keep Pardh's permissions as small as possible.</p>
 
     <h2 data-reveal>What's next</h2>
     <ul data-reveal>
