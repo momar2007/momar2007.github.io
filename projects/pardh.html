@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pardh · Muhammad Mahmood</title>
+<meta name="description" content="Pardh: a reading sidekick Chrome extension for students with ADHD, dyslexia, and English learners.">
+<link rel="icon" href="../assets/pardh-icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<nav class="nav glass" aria-label="Main">
+  <a class="logo" href="../index.html">Muhammad Mahmood</a>
+  <a class="link" href="../index.html#projects">Projects</a>
+  <a class="link" href="../index.html#about">About</a>
+  <a class="link" href="../index.html#contact">Contact</a>
+  <a class="btn primary" href="../assets/Muhammad_Mahmood_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+</nav>
+
+<main class="doc">
+  <div class="wrap doc-head">
+    <a class="back" href="../index.html#projects">← All projects</a>
+    <h1 data-reveal>Pardh<span class="ur" lang="ur">پڑھ</span></h1>
+    <p class="lead" data-reveal>A calm reading sidekick for any website, made for students who get distracted or overwhelmed while reading. Pardh means "read" in Urdu.</p>
+    <span class="status" data-reveal>Submitted to the Chrome Web Store, currently in review</span>
+    <div class="doc-meta">
+      <div class="glass" data-reveal><span>Type</span><b>Chrome extension</b></div>
+      <div class="glass" data-reveal><span>Built</span><b>November 2026</b></div>
+      <div class="glass" data-reveal><span>Tools</span><b>JavaScript, HTML, CSS</b></div>
+      <div class="glass" data-reveal><span>Platform</span><b>Chrome, Manifest V3</b></div>
+    </div>
+    <figure class="hero-shot glass" data-reveal style="margin:30px 0 0"><img src="../assets/pardh-reader-glide.jpg" alt="Pardh reader mode with the finger glide highlight"></figure>
+  </div>
+
+  <article class="prose wrap">
+    <h2 data-reveal>Why I built it</h2>
+    <p data-reveal>As a tutor, I see students lose their place, skip lines, or get stuck on one hard word and give up on a whole page. Many of them have ADHD or dyslexia, or are still learning English, as I once was. Pardh puts the tools that help them into one toolbar that works on <strong>any website</strong>: articles, class readings, homework pages.</p>
+
+    <h2 data-reveal>What it does</h2>
+    <h3 data-reveal>Read with focus</h3>
+    <ul data-reveal>
+      <li><strong>Reader mode</strong> turns a busy page into clean, calm text.</li>
+      <li><strong>Finger glide:</strong> a soft highlight slides left to right across each line at your reading speed, like a finger guiding your eyes. The speed can change while it's moving.</li>
+      <li><strong>Read aloud</strong>, with the highlight following each spoken word.</li>
+    </ul>
+    <h3 data-reveal>Make text easier to read</h3>
+    <ul data-reveal>
+      <li><strong>Bold word starts</strong> give the eyes anchor points.</li>
+      <li><strong>Text style</strong> controls for font, line spacing, letter spacing and word spacing.</li>
+      <li><strong>Line focus:</strong> a reading ruler that dims everything above and below the current line.</li>
+    </ul>
+    <h3 data-reveal>Understand and remember</h3>
+    <ul data-reveal>
+      <li>Double-click any word for its meaning. In reader mode, <strong>Vocab &amp; X-Ray</strong> underlines hard words and the names of people and places; tapping one shows a definition or a Wikipedia summary.</li>
+      <li><strong>Notes:</strong> select a passage and summarize it in your own words.</li>
+      <li><strong>Pen, highlighter and eraser</strong> on top of any page, saved for when you come back.</li>
+      <li>A <strong>focus stopwatch</strong> that pauses when you switch tabs, plus weekly progress in the popup.</li>
+    </ul>
+  </article>
+
+  <div class="wide gallery">
+    <figure class="glass" data-reveal><img src="../assets/pardh-welcome.jpg" alt="Pardh welcome tutorial" loading="lazy"><figcaption>A short tutorial on first use</figcaption></figure>
+    <figure class="glass" data-reveal><img src="../assets/pardh-notes-draw.jpg" alt="Pardh notes and highlighter" loading="lazy"><figcaption>Notes, highlighter and the focus stopwatch</figcaption></figure>
+    <figure class="glass" data-reveal><img src="../assets/pardh-bold-focus.jpg" alt="Pardh bold word starts and line focus" loading="lazy"><figcaption>Bold word starts and line focus</figcaption></figure>
+    <figure class="glass" data-reveal><img src="../assets/pardh-progress-popup.jpg" alt="Pardh weekly progress popup" loading="lazy"><figcaption>Weekly progress, saved words and notes</figcaption></figure>
+  </div>
+
+  <article class="prose wrap">
+    <h2 data-reveal>How it's built</h2>
+    <div class="flow">
+      <div class="glass" data-reveal><span>POPUP</span><b>Control center</b>Opens Pardh on a page and shows your weekly stats.</div>
+      <div class="glass" data-reveal><span>CONTENT SCRIPT</span><b>Runs in the page</b>The toolbar, reader mode, drawing and notes.</div>
+      <div class="glass" data-reveal><span>SERVICE WORKER</span><b>Background</b>The keyboard shortcut and word lookups.</div>
+    </div>
+    <h3 data-reveal>Design decisions</h3>
+    <ul data-reveal>
+      <li><strong>Shadow DOM:</strong> Pardh's toolbar lives in its own sealed box, so a website's styles can't break its design.</li>
+      <li><strong>Web Animations API:</strong> the finger glide is an animation whose playback rate updates live when you change the speed, with no pause and restart.</li>
+      <li><strong>Drawings that stay on the text:</strong> pen strokes are saved in page coordinates, not screen coordinates, so they scroll with the page.</li>
+      <li><strong>Privacy first:</strong> Pardh only runs where you open it, and everything (notes, words, sessions) is stored on your own computer. Only a word you look up is sent to a dictionary and Wikipedia.</li>
+    </ul>
+
+    <h2 data-reveal>What I learned</h2>
+    <p data-reveal>Publishing taught me as much as building. The Chrome Web Store asked me to justify every permission, describe exactly how data is handled, and write a privacy policy. That pushed me to keep Pardh's permissions as small as possible.</p>
+
+    <h2 data-reveal>What's next</h2>
+    <ul data-reveal>
+      <li>Translation into Urdu, Punjabi, Arabic and Spanish for English learners</li>
+      <li>A quiz built from your saved words and notes</li>
+      <li>Testing it with the students I tutor and improving it from their feedback</li>
+    </ul>
+
+    <div class="doc-nav">
+      <a class="btn ghost" href="haath.html">← Haath</a>
+      <a class="btn primary" href="../index.html#projects">All projects</a>
+    </div>
+  </article>
+</main>
+<footer>© <span data-year>2026</span> Muhammad Mahmood</footer>
+<script src="../script.js"></script>
+</body>
+</html>

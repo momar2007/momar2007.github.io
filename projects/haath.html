@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haath · Muhammad Mahmood</title>
+<meta name="description" content="Haath: a 3D robot hand that copies your hand in real time through the webcam, using MediaPipe, vector math and forward kinematics.">
+<link rel="icon" href="../assets/haath-icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<nav class="nav glass" aria-label="Main">
+  <a class="logo" href="../index.html">Muhammad Mahmood</a>
+  <a class="link" href="../index.html#projects">Projects</a>
+  <a class="link" href="../index.html#about">About</a>
+  <a class="link" href="../index.html#contact">Contact</a>
+  <a class="btn primary" href="https://momar2007.github.io/Haath/" target="_blank" rel="noopener">Try it live</a>
+</nav>
+
+<main class="doc">
+  <div class="wrap doc-head">
+    <a class="back" href="../index.html#projects">← All projects</a>
+    <h1 data-reveal>Haath<span class="ur" lang="ur">ہاتھ</span></h1>
+    <p class="lead" data-reveal>A 3D robot hand that copies your hand in real time through the webcam. Haath means "hand" in Urdu.</p>
+    <div class="ctas" style="display:flex;flex-wrap:wrap;gap:12px" data-reveal>
+      <a class="btn primary" href="https://momar2007.github.io/Haath/" target="_blank" rel="noopener">Try it live</a>
+      <a class="btn ghost" href="https://github.com/momar2007/Haath" target="_blank" rel="noopener">View code on GitHub</a>
+    </div>
+    <div class="doc-meta">
+      <div class="glass" data-reveal><span>Type</span><b>Robotics simulation</b></div>
+      <div class="glass" data-reveal><span>Built</span><b>November 2026</b></div>
+      <div class="glass" data-reveal><span>Tools</span><b>JavaScript, MediaPipe, three.js</b></div>
+      <div class="glass" data-reveal><span>Math</span><b>Vectors, dot &amp; cross products</b></div>
+    </div>
+    <figure class="hero-shot glass" data-reveal style="margin:30px 0 0"><img src="../assets/haath-peace.jpg" alt="Haath: the 3D robot hand copying a peace sign"></figure>
+  </div>
+
+  <article class="prose wrap">
+    <h2 data-reveal>Why I built it</h2>
+    <p data-reveal>I want to work on robotics and assistive technology, but my campus doesn't have a robotics lab. So I started with simulation, the way many real robotics projects start. A robot hand that copies a human hand is the first step toward bigger ideas: controlling robot hands from a distance, and one day, <strong>prosthetic hands</strong> that respond to the person wearing them.</p>
+
+    <h2 data-reveal>How it works</h2>
+    <p data-reveal>Every frame from the webcam goes through three steps:</p>
+    <div class="flow">
+      <div class="glass" data-reveal><span>STEP 1</span><b>Find</b>An AI model (Google MediaPipe) finds 21 points on your hand, about 30 times per second.</div>
+      <div class="glass" data-reveal><span>STEP 2</span><b>Measure</b>Vector math turns those 21 points into the angle of every joint.</div>
+      <div class="glass" data-reveal><span>STEP 3</span><b>Move</b>Forward kinematics sets the robot's joints to those angles.</div>
+    </div>
+
+    <h2 data-reveal>The math</h2>
+    <h3 data-reveal>Joint angles from the dot product</h3>
+    <p data-reveal>Each finger bone is a vector from one point to the next. The bend at a joint is the angle between the two bones that meet there, which the dot product gives directly:</p>
+    <div class="formula glass" data-reveal>θ = arccos( (a · b) / (|a| |b|) )</div>
+    <p data-reveal>If the bones point the same way, the angle is 0 and the finger is straight. A fist gives angles of about 90°.</p>
+
+    <h3 data-reveal>A coordinate frame that moves with the hand</h3>
+    <p data-reveal>Angles like "how far the finger leans sideways" only make sense relative to the palm, so the code builds the palm's own x, y and z directions:</p>
+    <ul data-reveal>
+      <li><strong>y</strong> points from the wrist to the middle knuckle (up the hand)</li>
+      <li><strong>x</strong> points from the index knuckle to the pinky knuckle, adjusted to be exactly perpendicular to y (Gram–Schmidt)</li>
+      <li><strong>z</strong> = x × y (cross product) points straight out of the palm</li>
+    </ul>
+    <p data-reveal>Because these directions turn with your hand, the joint angles stay correct no matter how you rotate it. The same frame also turns the whole robot hand to match yours.</p>
+
+    <h3 data-reveal>Forward kinematics</h3>
+    <p data-reveal>The robot hand is built as a chain: palm → knuckle → bone → middle joint → bone → top joint → bone. Each joint is nested inside the previous one, so bending the knuckle moves everything after it, just like a real finger.</p>
+
+    <h3 data-reveal>Smooth motion</h3>
+    <p data-reveal>Raw tracking data shakes a little. Every angle moves part of the way toward its target each frame, using <code>1 − e^(−k·dt)</code>, which removes the jitter and makes the motion smooth.</p>
+
+    <h2 data-reveal>Testing the math</h2>
+    <p data-reveal>Before connecting a webcam, I tested the angle math on <strong>2,000 computer-generated hands</strong> with known joint angles, random rotations, and palms facing either way. The first run found a real bug: when a finger was spread sideways and bent at the same time, the knuckle angle was off by up to 1.3°. After the fix, the code recovered every angle with an error of <strong>0.000000°</strong>.</p>
+  </article>
+
+  <div class="wide gallery">
+    <figure class="glass" data-reveal><img src="../assets/haath-open-robot.jpg" alt="Robot hand open" loading="lazy"><figcaption>Open hand</figcaption></figure>
+    <figure class="glass" data-reveal><img src="../assets/haath-fist-robot.jpg" alt="Robot hand making a fist" loading="lazy"><figcaption>Fist</figcaption></figure>
+    <figure class="glass" data-reveal><img src="../assets/haath-peace-robot.jpg" alt="Robot hand making a peace sign" loading="lazy"><figcaption>Peace sign</figcaption></figure>
+  </div>
+
+  <article class="prose wrap">
+    <h2 data-reveal>Known limitations</h2>
+    <ul data-reveal>
+      <li><strong>The thumb.</strong> A real thumb's base joint is a saddle joint that tilts two ways and twists to face the fingers. My robot uses a simpler thumb, so some thumb poses come out wrong.</li>
+      <li><strong>Hidden fingers.</strong> A webcam is one flat camera, so the AI has to estimate depth. When fingers block each other, it guesses, and the robot copies the wrong guess.</li>
+      <li><strong>Lighting.</strong> Tracking gets worse in dim light, when finger edges are hard to see.</li>
+      <li><strong>Smooth vs. responsive.</strong> Smoothing removes jitter but adds a small delay, and the webcam is limited to about 30 frames per second.</li>
+    </ul>
+
+    <h2 data-reveal>What's next</h2>
+    <ul data-reveal>
+      <li>An adaptive filter (the One Euro Filter) that stays smooth when you move slowly and snappy when you move fast</li>
+      <li>A live panel showing every joint angle, plus gesture detection (fist, pinch, point)</li>
+      <li>A more realistic thumb joint</li>
+      <li>Moving the hand into the <strong>MuJoCo</strong> physics simulator so it can grab objects</li>
+    </ul>
+
+    <h2 data-reveal>Credits</h2>
+    <p data-reveal>Hand tracking by Google MediaPipe. 3D graphics by three.js.</p>
+
+    <div class="doc-nav">
+      <a class="btn ghost" href="../index.html#projects">← All projects</a>
+      <a class="btn primary" href="pardh.html">Next: Pardh →</a>
+    </div>
+  </article>
+</main>
+<footer>© <span data-year>2026</span> Muhammad Mahmood</footer>
+<script src="../script.js"></script>
+</body>
+</html>
